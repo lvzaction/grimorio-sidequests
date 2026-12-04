@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#2f2216" />
+    <script>
+      // aplica o tema antes de desenhar, sem piscar o papel claro à noite
+      try {
+        var e = localStorage.getItem('grimorio-tema')
+        var n = e === 'noite' || (e !== 'dia' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (n) {
+          document.documentElement.dataset.tema = 'noite'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0d0b')
+        }
+      } catch (_) {}
+    </script>
     <title>Grimório de Side Quests</title>
   </head>
   <body>

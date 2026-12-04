@@ -1,6 +1,7 @@
 import { BarraInferior } from './components/BarraInferior'
 import { Defs, Textura } from './components/Textura'
 import { useRota } from './lib/rota'
+import { useTemaDoSistema } from './lib/tema'
 import { Concluir } from './screens/Concluir'
 import { Config } from './screens/Config'
 import { Diario } from './screens/Diario'
@@ -13,6 +14,7 @@ import { Tomos } from './screens/Tomos'
 
 export default function App() {
   const rota = useRota()
+  useTemaDoSistema()
   return (
     <>
       <Defs />

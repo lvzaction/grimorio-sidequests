@@ -15,9 +15,12 @@ const H = 'url(#hachura)'
 const desenhos: Record<CategoriaId, React.ReactNode> = {
   cozinha: (
     <>
-      <path d="M7 33c0-12 34-12 34 0v4H7z" />
-      <path d="M7 33h34v4H7z" fill={H} />
-      <path d="M16 23l3 6M24 21v7M32 23l-3 6" />
+      <path d="M8 22h32" strokeWidth="2.2" />
+      <path d="M10 22c0 11 5 17 14 17s14-6 14-17" />
+      <path d="M31 22h7c0 9-3 14-8 16 3-4 2-10 1-16z" fill={H} stroke="none" />
+      <path d="M6 22a2 2 0 0 1 4 0M38 22a2 2 0 0 1 4 0" />
+      <path d="M15 39l-3 4M33 39l3 4" />
+      <path d="M18 17c-2-3 2-5 0-8M24 16c-2-3 2-5 0-9M30 17c-2-3 2-5 0-8" strokeWidth="1.3" />
     </>
   ),
   criativa: (

@@ -6,6 +6,7 @@ import { exportarBackup, importarBackup, resumirBackup, validarBackup, type Back
 import { CONFIG_PADRAO, obterClima, type Config as TipoConfig } from '../lib/clima'
 import { hojeLocal } from '../lib/data'
 import { voltar } from '../lib/rota'
+import { useEscolhaTema, type EscolhaTema } from '../lib/tema'
 
 const dataBonita = (iso: string) => new Date(iso.length === 10 ? iso + 'T12:00' : iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 const tamanho = (bytes: number) =>
@@ -56,6 +57,7 @@ export function Config() {
         <ClimaSelo estado={teste} />
       </section>
 
+      <SecaoTema />
       <SecaoBackup ultimo={ultimoBackup} />
       <SecaoProtecao />
       <SecaoResetar />
@@ -218,6 +220,30 @@ function SecaoResetar() {
       </div>
       {feito && !deHoje && <p className="aviso">Pronto: a carta de hoje está virada de novo.</p>}
       {!feito && !deHoje && <p className="ajuste-nota">Ainda não tem sorteio hoje.</p>}
+    </section>
+  )
+}
+
+const TEMAS: [EscolhaTema, string][] = [
+  ['auto', 'Automático'],
+  ['dia', 'Pergaminho'],
+  ['noite', 'Noturno'],
+]
+
+function SecaoTema() {
+  const [escolha, escolher] = useEscolhaTema()
+  return (
+    <section className="ajuste">
+      <h2>Tinta da tela</h2>
+      <p>Pergaminho claro de dia, ou papel escuro com tinta dourada à noite.</p>
+      <div className="segmentos ajuste-segmentos" role="radiogroup" aria-label="Tema">
+        {TEMAS.map(([v, nome]) => (
+          <button key={v} type="button" role="radio" aria-checked={escolha === v} className="segmento" onClick={() => escolher(v)}>
+            {nome}
+          </button>
+        ))}
+      </div>
+      <p className="ajuste-nota">No automático, segue o modo escuro do aparelho.</p>
     </section>
   )
 }
