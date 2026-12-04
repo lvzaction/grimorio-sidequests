@@ -25,7 +25,18 @@ export default defineConfig({
         background_color: '#e3d0a2',
         theme_color: '#2f2216',
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // A fonte japonesa vem em ~100 pedaços; só os usados são baixados e guardados.
+        globIgnores: ['**/noto-serif-jp-*'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/assets/noto-serif-jp-'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'fonte-jp', expiration: { maxEntries: 60 } },
+          },
+        ],
+      },
     }),
   ],
   test: { environment: 'node' },
