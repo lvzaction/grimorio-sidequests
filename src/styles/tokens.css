@@ -1,0 +1,27 @@
+:root {
+  --papel: #e3d0a2;
+  --papel-claro: #f3e4bb;
+  --papel-sombra: #d6bf8a;
+  --nanquim: #2b1d12;
+  --painel: #2f2216;
+  --bronze: #a26a24;
+  --oliva: #6e7444;
+  --oliva-texto: #f1e5c4;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--papel); color: var(--nanquim); font-family: var(--serif); }
+.app { max-width: 480px; margin: 0 auto; padding: 32px 22px calc(32px + env(safe-area-inset-bottom)); }
+.cabecalho { display: flex; gap: 14px; align-items: center; }
+.cabecalho h1 { margin: 0; font-size: 2rem; letter-spacing: 0.3em; }
+.sub { margin: 2px 0 0; color: var(--bronze); font-size: 0.7rem; letter-spacing: 0.3em; }
+.losango {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 2px solid var(--nanquim); transform: rotate(45deg); color: var(--bronze);
+}
+.saudacao { margin: 28px 0 0; letter-spacing: 0.08em; font-size: 1.1rem; }
+.frase { margin: 4px 0 24px; font-size: 1.8rem; font-style: italic; font-weight: 700; }
+.moldura { border: 1px solid var(--nanquim); outline: 1px solid var(--nanquim); outline-offset: 6px; padding: 24px; margin: 8px; }
+.rotulo { color: var(--bronze); letter-spacing: 0.25em; font-size: 0.75rem; font-weight: 700; margin: 0; }
+.moldura h2 { font-size: 1.6rem; margin: 10px 0 6px; }

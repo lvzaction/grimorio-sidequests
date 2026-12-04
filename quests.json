@@ -1,0 +1,1950 @@
+{
+  "versao": 1,
+  "escalas": {
+    "custo": "1 = grátis/quase nada, 5 = caro",
+    "social": "1 = sozinha, 5 = muita gente",
+    "dificuldade": "1 = fácil, 5 = difícil"
+  },
+  "categorias": {
+    "cozinha": "Cozinha",
+    "criativa": "Criativa",
+    "rua-sol": "Rua & Sol",
+    "gentileza": "Gentileza",
+    "reflexao": "Reflexão",
+    "musica": "Música",
+    "projeto": "Projeto",
+    "social": "Social",
+    "cinema": "Cinema",
+    "corpo": "Corpo",
+    "idiomas": "Idiomas",
+    "casa": "Casa"
+  },
+  "selos": [
+    {
+      "id": "primeira-quest",
+      "nome": "Primeira Tinta",
+      "regra": "Concluir 1 quest"
+    },
+    {
+      "id": "sete-noites",
+      "nome": "Sete Noites",
+      "regra": "Sequência de 7 dias"
+    },
+    {
+      "id": "explorer",
+      "nome": "Cartógrafa",
+      "regra": "5 quests de Rua & Sol"
+    },
+    {
+      "id": "social",
+      "nome": "Círculo Aceso",
+      "regra": "5 quests com social ≥ 4"
+    },
+    {
+      "id": "hard",
+      "nome": "Modo Hard",
+      "regra": "3 quests concluídas no modo hard"
+    },
+    {
+      "id": "todas-cats",
+      "nome": "Grimório Completo",
+      "regra": "1 quest de cada categoria"
+    },
+    {
+      "id": "campanha-musical",
+      "nome": "Ouvido de Ouro",
+      "regra": "Concluir as 9 do Desafio Musical"
+    },
+    {
+      "id": "criadora",
+      "nome": "Autora",
+      "regra": "Criar 3 quests próprias"
+    }
+  ],
+  "quests": [
+    {
+      "id": "mini-padaria",
+      "titulo": "Mini Padaria",
+      "categoria": "cozinha",
+      "descricao": "Transforme sua casa numa mini padaria por um dia: escolha receitas, monte um menu especial e chame amigas, ou curta o processo sozinha, no seu ritmo, com uma playlist gostosa.",
+      "custo": 3,
+      "social": 4,
+      "dificuldade": 3,
+      "tempo_min": 240,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [
+        "ingredientes das receitas",
+        "papel pra escrever o menu"
+      ],
+      "objetivo": "Criar um dia inteiro em volta de algo feito com as mãos.",
+      "passos": [
+        "Escolha 2 a 4 receitas",
+        "Escreva e decore um menu à mão",
+        "Monte uma playlist",
+        "Asse, arrume a 'vitrine' e fotografe"
+      ],
+      "modo_facil": "Uma receita só, sem convidados.",
+      "modo_hard": "Menu completo com 4 itens e convidadas que 'compram' com elogios.",
+      "registro": "Qual receita você faria de novo? O que deu errado e ficou engraçado?",
+      "tags": [
+        "forno",
+        "receitas",
+        "fotografar"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "pintura-ceramica",
+      "titulo": "Pintura em Cerâmica",
+      "categoria": "criativa",
+      "descricao": "Encontre um ateliê de pintura em cerâmica ou monte um em casa com amigas. Os traços imperfeitos fazem parte. No fim, use a peça como decoração ou dê de presente.",
+      "custo": 3,
+      "social": 5,
+      "dificuldade": 2,
+      "tempo_min": 150,
+      "energia": "media",
+      "lugar": "tanto-faz",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [
+        "peça de cerâmica lisa",
+        "tinta para cerâmica",
+        "pincéis"
+      ],
+      "objetivo": "Criar sem julgamento e prestar atenção no que você sente enquanto pinta.",
+      "passos": [
+        "Escolha a peça",
+        "Esboce a ideia a lápis (ou não!)",
+        "Pinte sem apagar nada",
+        "Decida: fica com você ou vira presente?"
+      ],
+      "modo_facil": "Pinte uma caneca simples em casa.",
+      "modo_hard": "Ateliê com amigas e cada uma pinta a peça de outra.",
+      "registro": "Que sensação apareceu enquanto pintava?",
+      "tags": [
+        "mãos",
+        "presente",
+        "ateliê"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "picnic",
+      "titulo": "Picnic",
+      "categoria": "rua-sol",
+      "descricao": "Combinem de cada uma levar um lanche diferente, escolham um parque agradável e vão no finalzinho da tarde. Fotos, conversa sem pressa e comida gostosa.",
+      "custo": 2,
+      "social": 5,
+      "dificuldade": 1,
+      "tempo_min": 180,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "acompanhada",
+      "clima": "sol",
+      "materiais": [
+        "toalha/canga",
+        "lanches",
+        "caixinha de som opcional"
+      ],
+      "objetivo": "Desacelerar ao ar livre com gente que você gosta.",
+      "passos": [
+        "Chame 1 a 4 pessoas",
+        "Divida quem leva o quê",
+        "Chegue antes do pôr do sol",
+        "Tire uma foto do grupo e uma do céu"
+      ],
+      "modo_facil": "Picnic de duas pessoas num parque perto.",
+      "modo_hard": "Picnic temático (cores, país, filme) com todo mundo vestido no tema.",
+      "registro": "Qual foi o melhor momento da tarde?",
+      "tags": [
+        "pôr do sol",
+        "parque",
+        "amigas"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "bilhetes-anonimos",
+      "titulo": "Bilhetes Anônimos",
+      "categoria": "gentileza",
+      "descricao": "Escreva pequenos bilhetes com palavras gentis e esconda em livros de livrarias, cafés ou lugares especiais. Você nunca vai saber quem encontrou, mas alguém recebeu uma mensagem sua com carinho.",
+      "custo": 1,
+      "social": 3,
+      "dificuldade": 1,
+      "tempo_min": 60,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "papéis pequenos",
+        "caneta"
+      ],
+      "objetivo": "Espalhar gentileza sem esperar nada de volta.",
+      "passos": [
+        "Escreva 5 bilhetes curtos",
+        "Escolha lugares onde alguém vai encontrar",
+        "Esconda e vá embora sem olhar pra trás"
+      ],
+      "modo_facil": "3 bilhetes em lugares da sua casa/prédio.",
+      "modo_hard": "10 bilhetes em lugares diferentes da cidade, cada um com um desenho.",
+      "registro": "Qual frase você mais gostou de escrever? Pra quem você queria que ela chegasse?",
+      "tags": [
+        "livraria",
+        "café",
+        "escrita"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "sorvete-artesanal",
+      "titulo": "Sorvete Artesanal",
+      "categoria": "cozinha",
+      "descricao": "Escolha seus sabores favoritos, misture ingredientes e crie combinações que nenhuma sorveteria teria. Convide alguém pra ser júri oficial.",
+      "custo": 3,
+      "social": 3,
+      "dificuldade": 3,
+      "tempo_min": 180,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [
+        "creme de leite/leite condensado ou base de banana",
+        "frutas",
+        "potes"
+      ],
+      "objetivo": "Inventar algo e se divertir com o processo.",
+      "passos": [
+        "Escolha 2 sabores (1 seguro, 1 ousado)",
+        "Prepare a base",
+        "Congele e mexa de hora em hora",
+        "Faça a degustação com notas de 1 a 5"
+      ],
+      "modo_facil": "Sorvete de banana congelada batida.",
+      "modo_hard": "3 sabores + júri com fichas de avaliação.",
+      "registro": "Qual combinação ousada funcionou?",
+      "tags": [
+        "receitas",
+        "júri",
+        "verão"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "30-medos",
+      "titulo": "30 Medos Idiotas",
+      "categoria": "reflexao",
+      "descricao": "Pegue uma folha de papel e anote 30 medos idiotas que você tem.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 20,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "papel",
+        "caneta"
+      ],
+      "objetivo": "Rir um pouco dos próprios medos e perceber o tamanho real deles.",
+      "passos": [
+        "Escreva 30, sem filtrar",
+        "Circule os 3 mais absurdos",
+        "Escolha 1 pra enfrentar esse mês"
+      ],
+      "modo_facil": "Faça 15.",
+      "modo_hard": "Enfrente um deles ainda hoje.",
+      "registro": "Qual medo te fez rir?",
+      "tags": [
+        "papel",
+        "autoconhecimento"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "circulo-controle",
+      "titulo": "Círculo do Controle",
+      "categoria": "reflexao",
+      "descricao": "Desenhe um círculo no meio da folha. Dentro, coloque tudo que está no seu controle; fora, tudo que não está.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 20,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "papel",
+        "caneta"
+      ],
+      "objetivo": "Separar o que dá pra agir do que dá pra soltar.",
+      "passos": [
+        "Desenhe o círculo",
+        "Liste dentro e fora",
+        "Escolha 1 ação de dentro do círculo pra fazer amanhã"
+      ],
+      "modo_facil": "Só 5 itens de cada lado.",
+      "modo_hard": "Faça um círculo por área da vida (trabalho, estudo, casa).",
+      "registro": "O que você decidiu soltar?",
+      "tags": [
+        "papel",
+        "ansiedade"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "15-coisas-aniversario",
+      "titulo": "15 Coisas Até o Próximo Aniversário",
+      "categoria": "reflexao",
+      "descricao": "Faça uma lista de pelo menos 15 coisas que você faria se soubesse que só teria tempo até o seu próximo aniversário.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "papel",
+        "caneta"
+      ],
+      "objetivo": "Descobrir o que você está adiando e importa de verdade.",
+      "passos": [
+        "Liste pelo menos 15 itens",
+        "Marque os que dá pra começar esse mês",
+        "Transforme 1 deles em side quest própria no app"
+      ],
+      "modo_facil": "10 itens.",
+      "modo_hard": "Marque datas pros 5 primeiros.",
+      "registro": "Qual item te surpreendeu?",
+      "tags": [
+        "papel",
+        "metas"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "desafio-musical",
+      "titulo": "Desafio Musical",
+      "categoria": "musica",
+      "descricao": "Sem limite de tempo: escute músicas que cumpram cada um dos 9 desafios. Cada um pode ser sorteado sozinho ou feito como campanha.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 40,
+      "energia": "baixa",
+      "lugar": "qualquer",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "Redescobrir músicas e memórias.",
+      "passos": [],
+      "modo_facil": "",
+      "modo_hard": "",
+      "registro": "Qual música voltou com uma memória junto?",
+      "tags": [
+        "playlist",
+        "campanha"
+      ],
+      "origem": "print",
+      "sub_quests": [
+        "Escute uma música que você escutou em um filme",
+        "Escute uma música que leva o nome de uma cor",
+        "Escute uma música perfeita para dias chuvosos",
+        "Escute uma música que faz você querer dançar",
+        "Escute uma música que te lembre a sua infância",
+        "Escute uma música que te faça querer treinar pesado",
+        "Escute uma música sem nenhuma letra",
+        "Escute uma música do ano em que você nasceu",
+        "Escute uma música de um gênero que você não escuta"
+      ],
+      "skills": []
+    },
+    {
+      "id": "parar-de-fingir",
+      "titulo": "Pare de Fingir",
+      "categoria": "reflexao",
+      "descricao": "Faça uma lista de 10 coisas que você quer parar de fingir que não sabe sobre si mesma, mesmo que sejam comportamentos ou hábitos ruins.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [
+        "caderno",
+        "caneta"
+      ],
+      "objetivo": "Encarar de frente uma pergunta ou feedback que você normalmente evita.",
+      "passos": [
+        "Liste 10 coisas, sem se cobrar perfeição",
+        "Releia e marque as que mais incomodam hoje",
+        "Monte um mini plano pra mudar uma delas"
+      ],
+      "modo_facil": "Faça sozinha, com uma música agradável e algo gostoso pra comer.",
+      "modo_hard": "Faça com um(a) amigo(a) de extrema confiança e peça pra ela listar comportamentos ou falas ruins que você tem.",
+      "registro": "Faça a lista num caderno só seu e revise de tempos em tempos pra ver o que já mudou.",
+      "tags": [
+        "caderno",
+        "feedback"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "projeto-1",
+      "titulo": "What's in My Fridge",
+      "categoria": "projeto",
+      "descricao": "Tire uma foto da geladeira e receba receitas que dá pra fazer de verdade. Construa uma versão mínima com o Claude Code em um dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 4,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "computador",
+        "Claude Code"
+      ],
+      "objetivo": "Aprender construindo algo pequeno e divertido.",
+      "passos": [
+        "Escreva em 3 frases o que o app faz",
+        "Peça ao Claude Code a versão mínima",
+        "Teste no celular",
+        "Grave 15s de tela mostrando funcionando"
+      ],
+      "modo_facil": "Só a tela principal funcionando.",
+      "modo_hard": "Publicar e mandar o link pra alguém usar.",
+      "registro": "O que você aprendeu que não sabia ontem?",
+      "tags": [
+        "código",
+        "IA"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": [
+        "Integração com câmera",
+        "Reconhecimento de imagem com IA",
+        "Recomendação de receitas"
+      ]
+    },
+    {
+      "id": "projeto-2",
+      "titulo": "Explain Like I'm Five Camera",
+      "categoria": "projeto",
+      "descricao": "Aponte a câmera pra qualquer coisa e a IA explica como se você tivesse cinco anos. Construa uma versão mínima com o Claude Code em um dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 4,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "computador",
+        "Claude Code"
+      ],
+      "objetivo": "Aprender construindo algo pequeno e divertido.",
+      "passos": [
+        "Escreva em 3 frases o que o app faz",
+        "Peça ao Claude Code a versão mínima",
+        "Teste no celular",
+        "Grave 15s de tela mostrando funcionando"
+      ],
+      "modo_facil": "Só a tela principal funcionando.",
+      "modo_hard": "Publicar e mandar o link pra alguém usar.",
+      "registro": "O que você aprendeu que não sabia ontem?",
+      "tags": [
+        "código",
+        "IA"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": [
+        "Modelos de visão",
+        "Respostas de IA em streaming",
+        "Prompt engineering"
+      ]
+    },
+    {
+      "id": "projeto-3",
+      "titulo": "Gerador de Desculpas",
+      "categoria": "projeto",
+      "descricao": "Um app que cria desculpas realistas usando clima, trânsito e localização. Construa uma versão mínima com o Claude Code em um dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 4,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "computador",
+        "Claude Code"
+      ],
+      "objetivo": "Aprender construindo algo pequeno e divertido.",
+      "passos": [
+        "Escreva em 3 frases o que o app faz",
+        "Peça ao Claude Code a versão mínima",
+        "Teste no celular",
+        "Grave 15s de tela mostrando funcionando"
+      ],
+      "modo_facil": "Só a tela principal funcionando.",
+      "modo_hard": "Publicar e mandar o link pra alguém usar.",
+      "registro": "O que você aprendeu que não sabia ontem?",
+      "tags": [
+        "código",
+        "IA"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": [
+        "Prompt engineering",
+        "APIs de IA",
+        "Mapas",
+        "Apps sensíveis a contexto"
+      ]
+    },
+    {
+      "id": "projeto-4",
+      "titulo": "Memory Bank",
+      "categoria": "projeto",
+      "descricao": "Todo dia o app faz uma pergunta aleatória. Depois de um ano, você tem 365 memórias. Construa uma versão mínima com o Claude Code em um dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 4,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "computador",
+        "Claude Code"
+      ],
+      "objetivo": "Aprender construindo algo pequeno e divertido.",
+      "passos": [
+        "Escreva em 3 frases o que o app faz",
+        "Peça ao Claude Code a versão mínima",
+        "Teste no celular",
+        "Grave 15s de tela mostrando funcionando"
+      ],
+      "modo_facil": "Só a tela principal funcionando.",
+      "modo_hard": "Publicar e mandar o link pra alguém usar.",
+      "registro": "O que você aprendeu que não sabia ontem?",
+      "tags": [
+        "código",
+        "IA"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": [
+        "Banco local",
+        "Notificações",
+        "Sincronização na nuvem",
+        "Busca com IA"
+      ]
+    },
+    {
+      "id": "projeto-5",
+      "titulo": "One Tap",
+      "categoria": "projeto",
+      "descricao": "Um toque e o celular escolhe sua próxima aventura perto de você. Construa uma versão mínima com o Claude Code em um dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 4,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [
+        "computador",
+        "Claude Code"
+      ],
+      "objetivo": "Aprender construindo algo pequeno e divertido.",
+      "passos": [
+        "Escreva em 3 frases o que o app faz",
+        "Peça ao Claude Code a versão mínima",
+        "Teste no celular",
+        "Grave 15s de tela mostrando funcionando"
+      ],
+      "modo_facil": "Só a tela principal funcionando.",
+      "modo_hard": "Publicar e mandar o link pra alguém usar.",
+      "registro": "O que você aprendeu que não sabia ontem?",
+      "tags": [
+        "código",
+        "IA"
+      ],
+      "origem": "print",
+      "sub_quests": [],
+      "skills": [
+        "API de lugares",
+        "Localização",
+        "Recomendações com IA"
+      ]
+    },
+    {
+      "id": "por-do-sol-sem-celular",
+      "titulo": "Pôr do Sol Sem Celular",
+      "categoria": "rua-sol",
+      "descricao": "Vá a um lugar alto ou à praia e assista ao pôr do sol inteiro sem pegar o celular.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 60,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o lugar",
+        "Chegue 20 min antes",
+        "Celular no bolso até o céu escurecer"
+      ],
+      "modo_facil": "Da janela de casa.",
+      "modo_hard": "Leve um caderno e desenhe as cores depois, de memória.",
+      "registro": "Qual cor você não esperava ver?",
+      "tags": [
+        "praia",
+        "céu"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "turista-na-propria-cidade",
+      "titulo": "Turista na Própria Cidade",
+      "categoria": "rua-sol",
+      "descricao": "Escolha um bairro onde você nunca andou a pé e passe a tarde como turista: um café, uma rua bonita, um prédio antigo.",
+      "custo": 2,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 180,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Sorteie um bairro",
+        "Ache 3 pontos no mapa",
+        "Tire 10 fotos 'de turista'"
+      ],
+      "modo_facil": "Um quarteirão perto de casa que você nunca entrou.",
+      "modo_hard": "Monte um mini roteiro e mande pra alguém.",
+      "registro": "Que detalhe você nunca tinha percebido?",
+      "tags": [
+        "fotografia",
+        "bairro"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "mapa-do-centro-aos-seus-olhos",
+      "titulo": "Mapa do Centro aos Seus Olhos",
+      "categoria": "rua-sol",
+      "descricao": "Ande pelo centro da sua cidade e fotografe 12 detalhes que contam como você vê o lugar. Depois monte um mapa com eles.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 3,
+      "tempo_min": 180,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "sozinha",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Defina um trajeto",
+        "12 fotos de detalhes (não paisagens)",
+        "Monte o mapa num papel ou no PC"
+      ],
+      "modo_facil": "6 fotos.",
+      "modo_hard": "Transforme num Reels de 30s.",
+      "registro": "Que foto diz mais sobre você?",
+      "tags": [
+        "fotografia",
+        "cidade",
+        "reels"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "banho-de-mar-ao-amanhecer",
+      "titulo": "Banho de Mar ao Amanhecer",
+      "categoria": "rua-sol",
+      "descricao": "Acorde cedo e entre no mar (ou só coloque os pés) antes das 8h.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 120,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Separe roupa na noite anterior",
+        "Vá cedo",
+        "Fique 10 min só sentindo a água"
+      ],
+      "modo_facil": "Só os pés.",
+      "modo_hard": "Chame alguém e levem café.",
+      "registro": "Como seu corpo ficou o resto do dia?",
+      "tags": [
+        "praia",
+        "manhã"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "biblioteca-publica",
+      "titulo": "Biblioteca Pública",
+      "categoria": "rua-sol",
+      "descricao": "Vá a uma biblioteca pública, faça a carteirinha e saia com um livro que você escolheu pela capa.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 120,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Ache a biblioteca mais perto",
+        "Ande pelas estantes sem plano",
+        "Escolha pela capa"
+      ],
+      "modo_facil": "Só passar e ler uma hora lá.",
+      "modo_hard": "Pegue um livro de uma seção que você nunca visitaria.",
+      "registro": "Por que essa capa te chamou?",
+      "tags": [
+        "livros",
+        "silêncio"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "museu-de-graca",
+      "titulo": "Museu de Graça",
+      "categoria": "rua-sol",
+      "descricao": "Visite um museu ou centro cultural gratuito e escolha uma única obra pra observar por 10 minutos.",
+      "custo": 1,
+      "social": 2,
+      "dificuldade": 1,
+      "tempo_min": 150,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Veja a programação gratuita",
+        "Passe pela exposição inteira",
+        "Volte pra 1 obra e fique 10 min"
+      ],
+      "modo_facil": "Só uma sala.",
+      "modo_hard": "Desenhe a obra escolhida.",
+      "registro": "O que você viu no minuto 9 que não viu no 1?",
+      "tags": [
+        "arte",
+        "cultura"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "feira-livre",
+      "titulo": "Feira Livre",
+      "categoria": "rua-sol",
+      "descricao": "Vá a uma feira livre, prove uma fruta que você nunca comeu e converse com um feirante sobre ela.",
+      "custo": 2,
+      "social": 3,
+      "dificuldade": 1,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Leve dinheiro trocado",
+        "Dê uma volta inteira antes de comprar",
+        "Pergunte 'como come isso?'"
+      ],
+      "modo_facil": "Só comprar a fruta.",
+      "modo_hard": "Monte um prato só com coisas da feira.",
+      "registro": "Qual foi o sabor do dia?",
+      "tags": [
+        "comida",
+        "conversa"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "cafe-com-alguem-que-voce-admira",
+      "titulo": "Café com Alguém que Você Admira",
+      "categoria": "social",
+      "descricao": "Chame pra um café alguém que você admira (colega, professor, criador) e faça 3 perguntas que você sempre quis.",
+      "custo": 2,
+      "social": 5,
+      "dificuldade": 4,
+      "tempo_min": 90,
+      "energia": "alta",
+      "lugar": "rua",
+      "companhia": "acompanhada",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha a pessoa",
+        "Mande a mensagem",
+        "Prepare 3 perguntas"
+      ],
+      "modo_facil": "Mande as perguntas por mensagem.",
+      "modo_hard": "Chame alguém que você ainda não conhece pessoalmente.",
+      "registro": "Qual resposta ficou na sua cabeça?",
+      "tags": [
+        "networking",
+        "coragem"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "carta-de-papel",
+      "titulo": "Carta de Papel",
+      "categoria": "social",
+      "descricao": "Escreva uma carta de verdade, à mão, pra alguém importante, e entregue ou mande pelo correio.",
+      "custo": 1,
+      "social": 3,
+      "dificuldade": 1,
+      "tempo_min": 60,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha a pessoa",
+        "Escreva sem rascunho",
+        "Entregue ou poste"
+      ],
+      "modo_facil": "Um bilhete curto.",
+      "modo_hard": "Carta com desenho e envelope feito por você.",
+      "registro": "O que você disse que nunca tinha dito?",
+      "tags": [
+        "escrita",
+        "afeto"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "noite-de-jogos",
+      "titulo": "Noite de Jogos",
+      "categoria": "social",
+      "descricao": "Junte pessoas pra uma noite de jogos de tabuleiro, cartas ou multiplayer local.",
+      "custo": 2,
+      "social": 5,
+      "dificuldade": 1,
+      "tempo_min": 180,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "acompanhada",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha 2 jogos",
+        "Chame a galera",
+        "Cada um leva um petisco"
+      ],
+      "modo_facil": "Um jogo com uma pessoa.",
+      "modo_hard": "Mini campeonato com prêmio ridículo.",
+      "registro": "Quem foi a pessoa mais competitiva?",
+      "tags": [
+        "jogos",
+        "amigos"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "one-shot-de-rpg",
+      "titulo": "One Shot de RPG",
+      "categoria": "social",
+      "descricao": "Mestre ou jogue uma one shot de RPG de 2 a 3 horas.",
+      "custo": 1,
+      "social": 5,
+      "dificuldade": 3,
+      "tempo_min": 180,
+      "energia": "alta",
+      "lugar": "tanto-faz",
+      "companhia": "acompanhada",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha ou escreva uma aventura curta",
+        "Fichas prontas antes",
+        "Jogue e anote a melhor cena"
+      ],
+      "modo_facil": "Jogue como jogadora.",
+      "modo_hard": "Mestre uma aventura escrita por você.",
+      "registro": "Qual cena viraria um vídeo?",
+      "tags": [
+        "rpg",
+        "narrativa"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "elogio-especifico",
+      "titulo": "Elogio Específico",
+      "categoria": "social",
+      "descricao": "Faça 3 elogios específicos (não genéricos) pra 3 pessoas diferentes hoje.",
+      "custo": 1,
+      "social": 4,
+      "dificuldade": 1,
+      "tempo_min": 15,
+      "energia": "baixa",
+      "lugar": "qualquer",
+      "companhia": "acompanhada",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Observe algo concreto",
+        "Diga exatamente o quê",
+        "Não espere resposta"
+      ],
+      "modo_facil": "Um elogio por mensagem.",
+      "modo_hard": "Um deles pra um desconhecido.",
+      "registro": "Como a pessoa reagiu?",
+      "tags": [
+        "gentileza"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "doacao-de-armario",
+      "titulo": "Doação de Armário",
+      "categoria": "gentileza",
+      "descricao": "Separe 10 peças de roupa ou objetos que você não usa e doe.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 60,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Abra o armário",
+        "Separe 10 itens",
+        "Leve a um ponto de doação"
+      ],
+      "modo_facil": "5 itens.",
+      "modo_hard": "Faça o mesmo com livros e jogos.",
+      "registro": "O que foi mais difícil largar?",
+      "tags": [
+        "casa",
+        "desapego"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "ajude-sem-contar",
+      "titulo": "Ajude Sem Contar",
+      "categoria": "gentileza",
+      "descricao": "Faça uma tarefa de casa que normalmente é de outra pessoa, sem avisar.",
+      "custo": 1,
+      "social": 2,
+      "dificuldade": 1,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha a tarefa",
+        "Faça bem feita",
+        "Não conte"
+      ],
+      "modo_facil": "Uma louça.",
+      "modo_hard": "Uma tarefa grande (geladeira, varanda).",
+      "registro": "Alguém percebeu?",
+      "tags": [
+        "casa",
+        "família"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "filme-de-um-pais-inedito",
+      "titulo": "Filme de um País Inédito",
+      "categoria": "cinema",
+      "descricao": "Assista a um filme de um país de onde você nunca viu nenhum filme e escreva sua review no Letterboxd.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 150,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o país",
+        "Ache um filme disponível",
+        "Assista sem celular",
+        "Escreva a review com suas palavras"
+      ],
+      "modo_facil": "Um curta desse país.",
+      "modo_hard": "Pesquise como o filme foi montado.",
+      "registro": "O que esse cinema faz diferente?",
+      "tags": [
+        "filmes",
+        "letterboxd"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "recrie-um-plano",
+      "titulo": "Recrie um Plano",
+      "categoria": "cinema",
+      "descricao": "Escolha um plano icônico de um filme e recrie com o celular, com o que tiver em casa.",
+      "custo": 1,
+      "social": 2,
+      "dificuldade": 3,
+      "tempo_min": 120,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o plano",
+        "Analise luz, lente e enquadramento",
+        "Grave e monte lado a lado"
+      ],
+      "modo_facil": "Recrie só o enquadramento numa foto.",
+      "modo_hard": "Recrie 3 planos seguidos da mesma cena.",
+      "registro": "O que foi impossível de copiar?",
+      "tags": [
+        "fotografia",
+        "cinema",
+        "reels"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "color-de-filme",
+      "titulo": "Color de Filme",
+      "categoria": "cinema",
+      "descricao": "Pegue uma foto ou vídeo seu e faça o color grading imitando a paleta de um filme.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 3,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o filme e tire 3 frames de referência",
+        "Analise a paleta",
+        "Grade e compare"
+      ],
+      "modo_facil": "Só uma foto.",
+      "modo_hard": "Faça 3 versões com 3 filmes diferentes.",
+      "registro": "O que mais definiu o look?",
+      "tags": [
+        "color grading",
+        "edição"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "sessao-de-cinema-sozinha",
+      "titulo": "Sessão de Cinema Sozinha",
+      "categoria": "cinema",
+      "descricao": "Vá ao cinema sozinha, na sessão mais vazia, e escolha o filme na hora.",
+      "custo": 2,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 180,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "sozinha",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Vá sem ingresso comprado",
+        "Escolha na bilheteria",
+        "Sente no meio"
+      ],
+      "modo_facil": "Escolha antes em casa.",
+      "modo_hard": "Pegue um filme que você nunca escolheria.",
+      "registro": "Como foi ver sozinha?",
+      "tags": [
+        "cinema",
+        "solo date"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "trailer-de-voce",
+      "titulo": "Trailer de Você",
+      "categoria": "cinema",
+      "descricao": "Monte um trailer de 30s sobre a sua semana usando só vídeos do seu celular.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Separe 20 clipes",
+        "Escolha uma trilha",
+        "Edite com cortes no ritmo"
+      ],
+      "modo_facil": "15 segundos.",
+      "modo_hard": "Com letreiros e narração.",
+      "registro": "Que gênero de filme foi sua semana?",
+      "tags": [
+        "edição",
+        "reels"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "zine-de-uma-folha",
+      "titulo": "Zine de Uma Folha",
+      "categoria": "criativa",
+      "descricao": "Dobre uma folha A4 num zine de 8 páginas e preencha com desenhos e textos sobre um tema sorteado.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Dobre e corte a folha",
+        "Escolha o tema",
+        "Preencha as 8 páginas"
+      ],
+      "modo_facil": "Só capa e 3 páginas.",
+      "modo_hard": "Faça cópias e distribua.",
+      "registro": "Qual página ficou melhor?",
+      "tags": [
+        "papel",
+        "desenho"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "desenho-as-cegas",
+      "titulo": "Desenho às Cegas",
+      "categoria": "criativa",
+      "descricao": "Desenhe 5 pessoas ou objetos sem olhar pro papel.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 20,
+      "energia": "baixa",
+      "lugar": "qualquer",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o modelo",
+        "Olhe só pra ele",
+        "Não tire a caneta do papel"
+      ],
+      "modo_facil": "Um só.",
+      "modo_hard": "Em público, desenhando desconhecidos.",
+      "registro": "Qual ficou mais engraçado?",
+      "tags": [
+        "desenho"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "arte-de-uma-cor",
+      "titulo": "Arte de Uma Cor",
+      "categoria": "criativa",
+      "descricao": "Crie algo (desenho, foto, colagem, vídeo) usando uma única cor e suas variações.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 60,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Sorteie a cor",
+        "Junte objetos dessa cor",
+        "Crie e fotografe"
+      ],
+      "modo_facil": "Uma foto com objetos dessa cor.",
+      "modo_hard": "Um vídeo de 15s monocromático.",
+      "registro": "O que essa cor te lembrou?",
+      "tags": [
+        "cor",
+        "fotografia"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "colagem-de-revistas",
+      "titulo": "Colagem de Revistas",
+      "categoria": "criativa",
+      "descricao": "Faça uma colagem só com recortes de revistas e jornais velhos sobre como você quer estar daqui a um ano.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 90,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Junte revistas velhas",
+        "Recorte sem pensar",
+        "Monte e cole"
+      ],
+      "modo_facil": "Tamanho A5.",
+      "modo_hard": "Faça uma pra uma amiga também.",
+      "registro": "Que imagem apareceu mais?",
+      "tags": [
+        "papel",
+        "futuro"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "fotografia-em-10-passos",
+      "titulo": "Fotografia em 10 Passos",
+      "categoria": "criativa",
+      "descricao": "Saia de casa, ande 10 passos, tire uma foto. Repita 12 vezes.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 45,
+      "energia": "baixa",
+      "lugar": "rua",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Saia",
+        "10 passos, 1 foto",
+        "12 vezes, sem pular"
+      ],
+      "modo_facil": "6 vezes.",
+      "modo_hard": "Só em preto e branco.",
+      "registro": "A melhor foto veio de onde você esperava?",
+      "tags": [
+        "fotografia",
+        "acaso"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "receita-da-infancia",
+      "titulo": "Receita da Infância",
+      "categoria": "cozinha",
+      "descricao": "Cozinhe uma comida da sua infância e, se puder, ligue pra quem fazia ela pra você.",
+      "custo": 2,
+      "social": 3,
+      "dificuldade": 2,
+      "tempo_min": 120,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Lembre a receita",
+        "Peça ajuda pra quem sabia",
+        "Cozinhe e coma devagar"
+      ],
+      "modo_facil": "Só um lanche.",
+      "modo_hard": "Aprenda presencialmente com quem fazia.",
+      "registro": "Que memória veio com o cheiro?",
+      "tags": [
+        "memória",
+        "família"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "jantar-de-outro-pais",
+      "titulo": "Jantar de Outro País",
+      "categoria": "cozinha",
+      "descricao": "Cozinhe um prato de um país que você nunca provou a comida e coloque uma playlist de lá.",
+      "custo": 2,
+      "social": 3,
+      "dificuldade": 3,
+      "tempo_min": 150,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Sorteie o país",
+        "Escolha um prato possível",
+        "Playlist e cozinha"
+      ],
+      "modo_facil": "Um doce ou bebida desse país.",
+      "modo_hard": "Entrada, prato e sobremesa.",
+      "registro": "Que sabor era diferente de tudo?",
+      "tags": [
+        "receitas",
+        "viagem"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "cafe-da-manha-de-hotel",
+      "titulo": "Café da Manhã de Hotel",
+      "categoria": "cozinha",
+      "descricao": "Monte um café da manhã de hotel em casa: mesa posta, frutas cortadas, suco e tudo bonito.",
+      "custo": 2,
+      "social": 2,
+      "dificuldade": 1,
+      "tempo_min": 60,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Prepare na noite anterior",
+        "Arrume a mesa",
+        "Coma sem pressa"
+      ],
+      "modo_facil": "Uma bandeja só pra você.",
+      "modo_hard": "Café na cama pra outra pessoa.",
+      "registro": "Que detalhe fez parecer hotel?",
+      "tags": [
+        "manhã",
+        "cuidado"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "trilha-leve",
+      "titulo": "Trilha Leve",
+      "categoria": "corpo",
+      "descricao": "Faça uma trilha curta e segura, com água e lanche, e tire foto lá de cima.",
+      "custo": 1,
+      "social": 3,
+      "dificuldade": 3,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "rua",
+      "companhia": "acompanhada",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha uma trilha fácil",
+        "Vá acompanhada",
+        "Avise alguém do horário"
+      ],
+      "modo_facil": "Um parque com subida.",
+      "modo_hard": "Trilha ao nascer do sol.",
+      "registro": "Como estava a vista?",
+      "tags": [
+        "natureza",
+        "movimento"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "pedalada-nova",
+      "titulo": "Pedalada Nova",
+      "categoria": "corpo",
+      "descricao": "Pedale um trajeto que você nunca fez, com um destino gostoso no fim (sorvete, mirante, praia).",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "sol",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha um destino",
+        "Trace a rota segura",
+        "Pedale e comemore no fim"
+      ],
+      "modo_facil": "Volta no quarteirão com caminho novo.",
+      "modo_hard": "Ida e volta com 20 km.",
+      "registro": "O que você viu no caminho?",
+      "tags": [
+        "bike",
+        "rua"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "aula-experimental",
+      "titulo": "Aula Experimental",
+      "categoria": "corpo",
+      "descricao": "Faça uma aula experimental gratuita de algo que você nunca tentou (dança, luta, yoga, escalada).",
+      "custo": 1,
+      "social": 4,
+      "dificuldade": 3,
+      "tempo_min": 90,
+      "energia": "alta",
+      "lugar": "rua",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Ache uma aula grátis",
+        "Agende",
+        "Vá sem querer ser boa"
+      ],
+      "modo_facil": "Uma aula em vídeo em casa.",
+      "modo_hard": "Chame uma amiga pra ir junto.",
+      "registro": "Você voltaria?",
+      "tags": [
+        "movimento",
+        "novidade"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "danca-no-quarto",
+      "titulo": "Dança no Quarto",
+      "categoria": "corpo",
+      "descricao": "Coloque 5 músicas e dance sozinha, de verdade, até o fim da última.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 20,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Monte a playlist",
+        "Feche a porta",
+        "Dance até acabar"
+      ],
+      "modo_facil": "3 músicas.",
+      "modo_hard": "Grave e não poste (ou poste!).",
+      "registro": "Como estava a energia depois?",
+      "tags": [
+        "música",
+        "movimento"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "pedido-em-frances",
+      "titulo": "Pedido em Francês",
+      "categoria": "idiomas",
+      "descricao": "Grave um áudio de 1 minuto pedindo um café e um croissant em francês, como se estivesse em Paris.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escreva o diálogo",
+        "Ensaie em voz alta",
+        "Grave"
+      ],
+      "modo_facil": "30 segundos.",
+      "modo_hard": "Converse com alguém real em francês.",
+      "registro": "Que palavra travou?",
+      "tags": [
+        "francês",
+        "fala"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "diario-em-japones",
+      "titulo": "Diário em Japonês",
+      "categoria": "idiomas",
+      "descricao": "Escreva 3 frases sobre o seu dia em japonês, à mão, usando hiragana.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Pense em 3 coisas do dia",
+        "Escreva em português",
+        "Traduza à mão"
+      ],
+      "modo_facil": "1 frase.",
+      "modo_hard": "Use pelo menos 1 kanji por frase.",
+      "registro": "Que palavra você aprendeu?",
+      "tags": [
+        "japonês",
+        "escrita"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "um-dia-em-outra-lingua",
+      "titulo": "Um Dia em Outra Língua",
+      "categoria": "idiomas",
+      "descricao": "Troque o idioma do celular pra francês ou japonês por um dia inteiro.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 1440,
+      "energia": "baixa",
+      "lugar": "qualquer",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Troque o idioma",
+        "Anote palavras novas",
+        "Volte só à noite"
+      ],
+      "modo_facil": "Só o Instagram.",
+      "modo_hard": "Pense em voz alta nessa língua também.",
+      "registro": "Quantas palavras você anotou?",
+      "tags": [
+        "imersão"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "canto-novo",
+      "titulo": "Canto Novo",
+      "categoria": "casa",
+      "descricao": "Mude um canto da casa de lugar (móvel, quadro, luz) pra criar um cantinho só seu.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o canto",
+        "Tire foto do antes",
+        "Reorganize e fotografe o depois"
+      ],
+      "modo_facil": "Uma prateleira.",
+      "modo_hard": "Faça uma luz nova com o que tiver.",
+      "registro": "Como o canto te faz sentir?",
+      "tags": [
+        "casa",
+        "organização"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "capsula-do-tempo",
+      "titulo": "Cápsula do Tempo",
+      "categoria": "casa",
+      "descricao": "Escreva uma carta pra você mesma ler daqui a um ano, junte 3 objetos de hoje e guarde numa caixa.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 45,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escreva a carta",
+        "Escolha 3 objetos",
+        "Lacre e coloque a data"
+      ],
+      "modo_facil": "Só a carta.",
+      "modo_hard": "Faça junto com alguém e troquem as caixas.",
+      "registro": "O que você espera que tenha mudado?",
+      "tags": [
+        "memória",
+        "futuro"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "dia-sem-reclamar",
+      "titulo": "Dia Sem Reclamar",
+      "categoria": "reflexao",
+      "descricao": "Passe um dia inteiro sem reclamar em voz alta. Cada vez que escapar, anote.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 3,
+      "tempo_min": 1440,
+      "energia": "media",
+      "lugar": "qualquer",
+      "companhia": "tanto-faz",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Avise ninguém",
+        "Anote cada escorregada",
+        "Revise à noite"
+      ],
+      "modo_facil": "Meio dia.",
+      "modo_hard": "Troque cada reclamação por uma solução.",
+      "registro": "Do que você mais reclama?",
+      "tags": [
+        "hábitos"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "linha-do-tempo",
+      "titulo": "Linha do Tempo",
+      "categoria": "reflexao",
+      "descricao": "Desenhe uma linha do tempo da sua vida com os 10 momentos que mais te mudaram.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 45,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Desenhe a linha",
+        "Marque os 10 momentos",
+        "Escreva 1 frase sobre cada"
+      ],
+      "modo_facil": "5 momentos.",
+      "modo_hard": "Transforme num storyboard.",
+      "registro": "Que padrão apareceu?",
+      "tags": [
+        "autoconhecimento",
+        "papel"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "carta-pra-voce-de-10-anos",
+      "titulo": "Carta pra Você de 10 Anos",
+      "categoria": "reflexao",
+      "descricao": "Escreva uma carta pra você criança contando o que deu certo.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 30,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Lembre como você era",
+        "Escreva com carinho",
+        "Guarde"
+      ],
+      "modo_facil": "Um parágrafo.",
+      "modo_hard": "Leia em voz alta.",
+      "registro": "O que ela ficaria orgulhosa de saber?",
+      "tags": [
+        "escrita",
+        "afeto"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "album-inteiro",
+      "titulo": "Álbum Inteiro",
+      "categoria": "musica",
+      "descricao": "Ouça um álbum inteiro, na ordem, deitada, sem fazer mais nada.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 1,
+      "tempo_min": 50,
+      "energia": "baixa",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "chuva",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha um álbum que você nunca ouviu inteiro",
+        "Deite",
+        "Sem pular faixa"
+      ],
+      "modo_facil": "Metade do álbum.",
+      "modo_hard": "Escreva uma nota de 1 a 10 por faixa.",
+      "registro": "Qual faixa você nunca tinha prestado atenção?",
+      "tags": [
+        "álbum",
+        "escuta"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "playlist-pra-alguem",
+      "titulo": "Playlist pra Alguém",
+      "categoria": "musica",
+      "descricao": "Monte uma playlist de 10 músicas pensando numa pessoa específica e mande pra ela.",
+      "custo": 1,
+      "social": 3,
+      "dificuldade": 1,
+      "tempo_min": 40,
+      "energia": "baixa",
+      "lugar": "qualquer",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha a pessoa",
+        "10 músicas com motivo",
+        "Mande com uma frase"
+      ],
+      "modo_facil": "5 músicas.",
+      "modo_hard": "Faça uma capa pra playlist.",
+      "registro": "Qual música mais é ela?",
+      "tags": [
+        "playlist",
+        "afeto"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "edit-de-15-segundos",
+      "titulo": "Edit de 15 Segundos",
+      "categoria": "projeto",
+      "descricao": "Faça um edit de 15s de um filme ou jogo usando só uma música e cortes no ritmo, sem efeitos.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 2,
+      "tempo_min": 90,
+      "energia": "media",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o material",
+        "Marque as batidas",
+        "Só cortes, nada de efeito"
+      ],
+      "modo_facil": "10 segundos.",
+      "modo_hard": "Poste e veja a reação.",
+      "registro": "O que a limitação te ensinou?",
+      "tags": [
+        "edição",
+        "desafio"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    },
+    {
+      "id": "um-dia-um-site",
+      "titulo": "Um Dia, Um Site",
+      "categoria": "projeto",
+      "descricao": "Faça uma página na internet sobre algo que você ama, publicada até o fim do dia.",
+      "custo": 1,
+      "social": 1,
+      "dificuldade": 3,
+      "tempo_min": 240,
+      "energia": "alta",
+      "lugar": "casa",
+      "companhia": "sozinha",
+      "clima": "qualquer",
+      "materiais": [],
+      "objetivo": "",
+      "passos": [
+        "Escolha o tema",
+        "Peça ao Claude Code",
+        "Publique no GitHub Pages"
+      ],
+      "modo_facil": "Uma página só com texto e imagem.",
+      "modo_hard": "Com animação no seu estilo visual.",
+      "registro": "Pra quem você mandou o link?",
+      "tags": [
+        "código",
+        "github"
+      ],
+      "origem": "nova",
+      "sub_quests": [],
+      "skills": []
+    }
+  ]
+}
