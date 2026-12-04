@@ -408,3 +408,65 @@ button.voltar { background: none; border: none; cursor: pointer; font-family: in
 .ver-ficha { text-align: center; margin: -8px 0 14px; }
 .ver-ficha a, .quest-ficha { color: var(--bronze); font-weight: 700; font-style: italic; }
 .quest-ficha { display: inline-block; margin-top: 8px; }
+
+/* ---------- sequência ---------- */
+.sequencia { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 2px 0; padding-top: 16px; border-top: 1px solid var(--nanquim); }
+.sequencia-texto { margin: 0; font-style: italic; font-size: 1.1rem; line-height: 1.2; flex: 1; }
+.sequencia-num { font-style: normal; font-weight: 700; font-size: 2.4rem; color: var(--bronze); vertical-align: -0.2em; margin-right: 2px; }
+.sequencia-melhor { display: block; font-size: 0.8rem; color: var(--nanquim-suave); font-style: normal; letter-spacing: 0.15em; font-variant: small-caps; }
+.sequencia-losangos { list-style: none; display: flex; gap: 7px; padding: 0 4px 0 0; margin: 0; flex: none; }
+.sequencia-losangos li { width: 15px; height: 15px; rotate: 45deg; border: 1.5px solid var(--nanquim); }
+.sequencia-losangos li.feito { background: var(--bronze); border-color: var(--nanquim); }
+.sequencia-losangos li:last-child { outline: 1px solid var(--bronze); outline-offset: 2px; }
+
+/* ---------- selos ---------- */
+.grade-selos { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.selo { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 10px 14px; border: 1.5px solid var(--nanquim); background: rgb(243 228 187 / 0.35); }
+.selo.ganho { background: rgb(243 228 187 / 0.75); box-shadow: 3px 3px 0 var(--nanquim); }
+.selo h2 { font-size: 1.15rem; margin-top: 10px; }
+.selo-regra { margin: 4px 0 0; font-size: 0.92rem; font-style: italic; color: var(--nanquim-suave); line-height: 1.2; }
+.selo-data, .selo-progresso { margin: 8px 0 0; font-size: 0.85rem; letter-spacing: 0.12em; font-weight: 700; }
+.selo-data { color: var(--bronze); }
+.selo-progresso { color: var(--nanquim-suave); }
+
+.medalhao { position: relative; display: grid; place-items: center; width: 92px; height: 92px; color: var(--nanquim-suave); }
+.medalhao.grande { width: 168px; height: 168px; }
+.medalhao-raios { position: absolute; inset: 0; stroke: currentColor; stroke-width: 1.2; }
+.medalhao-disco {
+  position: relative; display: grid; place-items: center; width: 74%; height: 74%; border-radius: 50%;
+  border: 1.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px;
+  background: repeating-linear-gradient(35deg, rgb(43 29 18 / 0.18) 0 1px, transparent 1px 5px), var(--papel);
+}
+.medalhao-disco > svg { width: 56%; height: 56%; }
+.medalhao.ganho { color: var(--nanquim); }
+.medalhao.ganho .medalhao-raios { stroke: var(--bronze); }
+.medalhao.ganho .medalhao-disco { background: radial-gradient(circle, #e9b765 0%, var(--bronze) 85%); color: var(--painel); }
+.emblema-texto { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.1em; }
+.medalhao.grande .emblema-texto { font-size: 2.4rem; }
+
+.selo-novo-fundo { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: rgb(47 34 22 / 0.55); }
+.selo-novo {
+  width: min(360px, 100%); text-align: center; padding: 24px 20px 20px;
+  background: var(--papel-claro); border: 1.5px solid var(--nanquim); outline: 1px solid var(--nanquim); outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--nanquim);
+}
+.selo-novo h2 { font-size: 1.8rem; margin-top: 10px; }
+.selo-novo-medalhao { display: grid; place-items: center; margin-top: 12px; animation: carimbar 650ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.selo-novo .fila-botoes { margin-top: 18px; }
+
+/* ---------- nova quest ---------- */
+.campo-rotulo { display: block; font-size: 0.92rem; margin-bottom: 8px; }
+.campo-linha { min-height: 0; }
+.erros { margin: 14px 0; padding: 10px 14px 10px 30px; border: 1.5px solid #8c2f1c; color: #7a2a18; background: rgb(243 228 187 / 0.7); font-style: italic; }
+.estrelas-form { display: grid; gap: 4px; margin: 18px 0; }
+.losangos-form { display: flex; align-items: center; justify-content: space-between; }
+.losangos-form .campo-rotulo { margin: 0; }
+.losangos-form .nota button { font-size: 1.55rem; }
+.mais-campos { margin: 24px 0; border-top: 1px solid var(--nanquim); padding-top: 12px; }
+.mais-campos summary { cursor: pointer; font-size: 0.95rem; }
+.tomos-acoes { display: flex; justify-content: flex-end; margin-top: -6px; }
+.tomos-acoes .botao { margin: 0; padding: 8px 14px; font-size: 0.8rem; }
+.selo-minha { color: var(--bronze); font-style: normal; font-weight: 700; }
+.ficha-minha { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 12px; border-top: 1px dotted var(--nanquim); font-size: 0.95rem; }
+.ficha-minha a { color: var(--bronze); font-weight: 700; }
+.ficha-minha span { font-style: italic; color: var(--nanquim-suave); text-align: right; }

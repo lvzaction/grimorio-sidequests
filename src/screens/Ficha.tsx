@@ -4,7 +4,7 @@ import { Estrelinhas } from '../components/Moldura'
 import { nomeCategoria, numeralCategoria } from '../data/banco'
 import { db } from '../db'
 import { hojeLocal } from '../lib/data'
-import { href, voltar } from '../lib/rota'
+import { href, irPara, voltar } from '../lib/rota'
 import { formatarTempo } from '../lib/texto'
 import { sorteioDaQuest } from '../logic/conclusao'
 import { subQuestsPendentes } from '../logic/sorteio'
@@ -128,8 +128,30 @@ export function Ficha({ id }: { id?: string }) {
         </a>
       </div>
       {!doDia && <p className="ficha-nota">Concluir por aqui registra como quest avulsa e também conta para a sequência.</p>}
+
+      {quest.origem === 'minha' && (
+        <div className="ficha-minha">
+          <a href={href('nova', quest.id)}>Editar quest</a>
+          {registros.length === 0 ? (
+            <button className="botao-texto" onClick={() => apagarQuest(quest)}>
+              Apagar quest
+            </button>
+          ) : (
+            <span>Tem registro no diário: pra tirar do sorteio, desligue nos Tomos.</span>
+          )}
+        </div>
+      )}
     </article>
   )
+}
+
+async function apagarQuest(q: Quest) {
+  if (!window.confirm(`Apagar “${q.titulo}” do grimório? Isso não dá pra desfazer.`)) return
+  await db.transaction('rw', db.quests, db.sorteios, async () => {
+    await db.sorteios.where('questId').equals(q.id).delete()
+    await db.quests.delete(q.id)
+  })
+  irPara('tomos', q.categoria, true)
 }
 
 function Secao({ titulo, children }: { titulo: string; children: React.ReactNode }) {

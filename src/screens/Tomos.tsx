@@ -33,6 +33,11 @@ export function Tomos({ categoria }: { categoria?: string }) {
         <h1>Seus Tomos</h1>
         <p className="sub">{quests.length} feitiços · 12 tomos</p>
       </header>
+      <div className="tomos-acoes">
+        <a className="botao" href={href('nova')}>
+          + Nova quest
+        </a>
+      </div>
       <label className="busca">
         <span className="sr-only">Buscar quest</span>
         <input type="search" placeholder="Buscar feitiço, tag…" value={termo} onChange={(e) => setTermo(e.target.value)} />
@@ -119,6 +124,7 @@ function QuestLinha({ q, feita, mostrarTomo }: { q: Quest; feita: boolean; mostr
             {mostrarTomo && <>{nomeCategoria(q.categoria)} · </>}
             {formatarTempo(q.tempo_min)}
             {q.sub_quests.length > 0 && <> · campanha de {q.sub_quests.length}</>}
+            {q.origem === 'minha' && <span className="selo-minha"> · sua</span>}
           </span>
         </summary>
         <p className="quest-desc">{q.descricao}</p>

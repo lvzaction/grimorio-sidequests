@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { Carta } from '../components/Carta'
 import { Estrela8 } from '../components/Icones'
+import { Sequencia } from '../components/Sequencia'
 import { db } from '../db'
 import { hojeLocal, saudacao } from '../lib/data'
 import { DIAS_QUEST_ABERTA, estadoDoDia, sorteiosVencidos } from '../logic/dia'
@@ -159,6 +160,7 @@ export function Inicio() {
 
         {aviso && <p className="aviso">{aviso}</p>}
       </div>
+      <Sequencia hoje={hoje} registros={registros} />
     </>
   )
 }
