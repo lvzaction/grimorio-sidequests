@@ -40,6 +40,8 @@ export type Sorteio = {
   trocou: boolean
   status: StatusSorteio
   aceitaEm?: string // YYYY-MM-DD; a quest aceita fica aberta até 3 dias
+  /** a carta que saiu antes do re-sorteio */
+  anterior?: { questId: string; subIndex?: number }
 }
 
 export type Registro = {

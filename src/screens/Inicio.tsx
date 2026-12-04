@@ -1,9 +1,81 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useState } from 'react'
+import { Carta } from '../components/Carta'
 import { Estrela8 } from '../components/Icones'
-import { Moldura } from '../components/Moldura'
-import { saudacao } from '../lib/data'
-import { href } from '../lib/rota'
+import { db } from '../db'
+import { hojeLocal, saudacao } from '../lib/data'
+import { DIAS_QUEST_ABERTA, estadoDoDia, sorteiosVencidos } from '../logic/dia'
+import { sortear } from '../logic/sorteio'
+import type { Sorteio } from '../types'
+
+const GIRO_MS = 900
+const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const esperar = (ms: number) => new Promise((r) => setTimeout(r, semMovimento() ? 0 : ms))
 
 export function Inicio() {
+  const hoje = hojeLocal()
+  const quests = useLiveQuery(() => db.quests.toArray(), [])
+  const sorteios = useLiveQuery(() => db.sorteios.toArray(), [])
+  const registros = useLiveQuery(() => db.registros.toArray(), [])
+  const [virando, setVirando] = useState(false)
+  const [ocupado, setOcupado] = useState(false)
+  const [aviso, setAviso] = useState<string | null>(null)
+
+  // Quest aceita há mais de 3 dias vira "pulada", sem punição.
+  useEffect(() => {
+    if (!sorteios) return
+    const vencidos = sorteiosVencidos(hoje, sorteios)
+    if (vencidos.length) db.sorteios.bulkPut(vencidos.map((s) => ({ ...s, status: 'pulada' as const })))
+  }, [sorteios, hoje])
+
+  if (!quests || !sorteios || !registros) return <p className="carregando">Abrindo o grimório…</p>
+
+  const estado = estadoDoDia(hoje, sorteios)
+  const sorteio = estado.tipo === 'nada' ? undefined : estado.sorteio
+  const quest = sorteio && quests.find((q) => q.id === sorteio.questId)
+  const status = sorteio?.status
+  const revelada = !!quest && !virando && status !== 'pulada'
+
+  async function acao(fn: () => Promise<void>) {
+    if (ocupado) return
+    setOcupado(true)
+    setAviso(null)
+    try {
+      await fn()
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  const sortearAgora = () =>
+    acao(async () => {
+      const r = sortear({ hoje, quests, sorteios, registros })
+      if (!r) return setAviso('Nenhum feitiço pode sair hoje. Ligue mais quests nos Tomos.')
+      await db.sorteios.put({ data: hoje, questId: r.quest.id, subIndex: r.subIndex, trocou: false, status: 'sorteada' })
+    })
+
+  const trocar = () =>
+    acao(async () => {
+      if (!sorteio || sorteio.trocou) return
+      setVirando(true)
+      await esperar(GIRO_MS)
+      const r = sortear({ hoje, quests, sorteios, registros, excluir: [sorteio.questId] })
+      if (r) {
+        await db.sorteios.put({
+          ...sorteio,
+          questId: r.quest.id,
+          subIndex: r.subIndex,
+          trocou: true,
+          anterior: { questId: sorteio.questId, subIndex: sorteio.subIndex },
+        })
+      } else {
+        setAviso('Não sobrou outro feitiço para trocar.')
+      }
+      setVirando(false)
+    })
+
+  const mudar = (mudanca: Partial<Sorteio>) => acao(async () => void (await db.sorteios.put({ ...sorteio!, ...mudanca })))
+
   return (
     <>
       <header className="cabecalho">
@@ -18,15 +90,67 @@ export function Inicio() {
         </div>
       </header>
       <p className="saudacao">{saudacao()}, aprendiz</p>
-      <p className="frase">A tinta ainda está fresca.</p>
-      <Moldura>
-        <p className="rotulo">◆ Em breve · fase 2</p>
-        <h2>A carta do dia ainda dorme.</h2>
-        <p>O sorteio chega na próxima fase. Enquanto isso, folheie os tomos.</p>
-        <a className="botao" href={href('tomos')}>
-          Abrir os tomos →
-        </a>
-      </Moldura>
+      <p className="frase">{frase(estado.tipo, status)}</p>
+
+      <Carta quest={quest} subIndex={sorteio?.subIndex} revelada={revelada} />
+
+      <div className="acoes-dia" aria-live="polite">
+        {estado.tipo === 'nada' && (
+          <button className="botao" onClick={sortearAgora} disabled={ocupado}>
+            Sortear o feitiço do dia
+          </button>
+        )}
+
+        {status === 'sorteada' && quest && (
+          <>
+            <p className="carta-desc">{quest.descricao}</p>
+            <div className="fila-botoes">
+              <button className="botao" onClick={() => mudar({ status: 'aceita', aceitaEm: hoje })} disabled={ocupado}>
+                Aceitar
+              </button>
+              <button
+                className="botao botao-papel"
+                onClick={trocar}
+                disabled={ocupado || sorteio!.trocou}
+                title={sorteio!.trocou ? 'O pergaminho de troca de hoje já foi usado' : undefined}
+              >
+                {sorteio!.trocou ? 'Troca usada' : 'Trocar · 1'}
+              </button>
+            </div>
+          </>
+        )}
+
+        {status === 'aceita' && quest && (
+          <>
+            <p className="rotulo">
+              ◆ Em andamento · dia {estado.tipo === 'em-andamento' ? estado.dia : 1} de {DIAS_QUEST_ABERTA}
+            </p>
+            <p className="carta-desc">{quest.descricao}</p>
+            <div className="fila-botoes">
+              <button className="botao" disabled title="Chega na fase 3">
+                Concluir
+              </button>
+              <button className="botao-texto" onClick={() => mudar({ status: 'pulada' })} disabled={ocupado}>
+                Deixar pra outro dia
+              </button>
+            </div>
+          </>
+        )}
+
+        {status === 'pulada' && estado.tipo === 'hoje' && (
+          <p className="carta-desc">Hoje o grimório descansa. Amanhã tem carta nova.</p>
+        )}
+
+        {aviso && <p className="aviso">{aviso}</p>}
+      </div>
     </>
   )
+}
+
+function frase(tipo: string, status?: Sorteio['status']): string {
+  if (tipo === 'nada') return 'Uma carta espera virada.'
+  if (status === 'sorteada') return 'A carta do dia se revelou.'
+  if (status === 'aceita') return 'A tinta ainda está fresca.'
+  if (status === 'concluida') return 'O selo de hoje secou.'
+  return 'Descanso também é feitiço.'
 }

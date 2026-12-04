@@ -195,3 +195,86 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- carta de tarô ---------- */
+.carta-cena { width: min(72vw, 300px); aspect-ratio: 2 / 3; margin: 6px auto 22px; perspective: 1400px; }
+.carta {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 900ms cubic-bezier(0.6, 0.05, 0.25, 1);
+}
+.carta.revelada { transform: rotateY(180deg); }
+.carta-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 1.5px solid var(--nanquim); box-shadow: 6px 6px 0 var(--nanquim); border-radius: 10px; overflow: hidden;
+}
+
+.carta-verso {
+  background:
+    repeating-linear-gradient(35deg, rgb(241 229 196 / 0.13) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-35deg, rgb(241 229 196 / 0.08) 0 1px, transparent 1px 6px),
+    var(--painel);
+  padding: 12px;
+}
+.verso-moldura {
+  position: relative; height: 100%; display: grid; place-items: center;
+  border: 1.5px solid var(--bronze); outline: 1px solid rgb(162 106 36 / 0.6); outline-offset: -7px; border-radius: 6px;
+}
+.verso-losango {
+  width: 38%; aspect-ratio: 1; display: grid; place-items: center; rotate: 45deg;
+  border: 1.5px solid var(--bronze); outline: 1px solid var(--bronze); outline-offset: 6px; background: var(--painel);
+}
+.verso-estrela { width: 62%; color: var(--bronze); rotate: -45deg; }
+.verso-kanji {
+  position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+  color: var(--bronze); font-size: 0.8rem; letter-spacing: 0.5em;
+}
+
+.carta-frente { transform: rotateY(180deg); background: var(--papel-claro); padding: 10px; }
+.frente-moldura {
+  height: 100%; display: flex; flex-direction: column; align-items: center;
+  border: 1.5px solid var(--nanquim); outline: 1px solid var(--nanquim); outline-offset: -6px; border-radius: 6px;
+  padding: 10px 14px 12px; text-align: center;
+}
+.frente-numeral { margin: 2px 0 6px; font-weight: 700; letter-spacing: 0.3em; font-size: 1rem; }
+.frente-janela {
+  position: relative; width: 100%; flex: 1; min-height: 0;
+  border: 1.5px solid var(--nanquim); border-radius: 999px 999px 4px 4px; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #f8ecc8 0%, var(--papel) 75%);
+  display: grid; place-items: center;
+}
+.raios { position: absolute; width: 170%; left: -35%; top: 50%; translate: 0 -55%; stroke: var(--bronze); }
+.raios-giro { transform-origin: 0 0; }
+.carta.revelada .raios-giro { animation: girar 120s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.frente-medalhao {
+  position: relative; display: grid; place-items: center; width: 46%; aspect-ratio: 1; margin-bottom: 12%;
+  border-radius: 50%; border: 1.5px solid var(--nanquim); outline: 1px solid var(--nanquim); outline-offset: 4px;
+  background: var(--papel-claro);
+}
+.frente-icone { width: 66%; height: 66%; }
+.nuvens { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22%; fill: var(--papel-claro); stroke: var(--nanquim); stroke-width: 0.9; }
+.frente-categoria { margin: 8px 0 4px; font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.25em; color: var(--bronze); font-weight: 700; font-size: 0.85rem; }
+.frente-cartela {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px;
+  border: 1.5px solid var(--nanquim); outline: 1px solid var(--nanquim); outline-offset: 3px; background: var(--papel);
+}
+.frente-cartela h2 { flex: 1; font-size: 1.2rem; line-height: 1.1; }
+.cartela-estrela { color: var(--bronze); font-size: 0.7rem; }
+.frente-sub { margin: 10px 0 0; font-style: italic; font-size: 0.9rem; line-height: 1.2; }
+.frente-tempo { margin: 8px 0 0; font-size: 0.85rem; color: var(--nanquim-suave); font-style: italic; }
+
+/* ações do dia */
+.acoes-dia { text-align: center; }
+.acoes-dia .botao { margin-top: 0; }
+.carta-desc { margin: 0 4px 18px; font-size: 1.05rem; }
+.fila-botoes { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.botao { font-family: inherit; cursor: pointer; }
+.botao:disabled { opacity: 0.5; cursor: default; }
+.botao:disabled:active { transform: none; box-shadow: var(--sombra-solida); }
+.botao-papel { background: var(--papel-claro); color: var(--nanquim); }
+.botao-texto {
+  background: none; border: none; padding: 8px; font: inherit; font-style: italic; color: var(--nanquim-suave);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.acoes-dia .rotulo { margin-bottom: 8px; }
+.aviso { margin-top: 14px; font-style: italic; color: #7a3a14; }
