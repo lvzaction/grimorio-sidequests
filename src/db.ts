@@ -44,13 +44,13 @@ export async function aplicarSeed(banco: Banco, base: GrimorioDB = db): Promise<
 }
 
 /** Pede ao navegador para não apagar os dados quando faltar espaço. */
-export async function pedirPersistencia(): Promise<void> {
+/** Pede ao navegador para não apagar os dados. Devolve se ficou protegido. */
+export async function pedirPersistencia(): Promise<boolean> {
   try {
-    if (navigator.storage?.persist && !(await navigator.storage.persisted())) {
-      await navigator.storage.persist()
-    }
+    if (!navigator.storage?.persist) return false
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist())
   } catch {
-    /* sem suporte: segue normal */
+    return false /* sem suporte: segue normal */
   }
 }
 

@@ -503,3 +503,21 @@ button.voltar { background: none; border: none; cursor: pointer; font-family: in
 .ajuste h2 { font-size: 1.3rem; }
 .ajuste-linha p { margin: 4px 0 0; }
 .ajuste-nota { font-size: 0.92rem; font-style: italic; color: var(--nanquim-suave); margin: 12px 0 6px; }
+
+/* ---------- faixas de lembrete ---------- */
+.faixa {
+  margin: 12px 0 0; padding: 10px 14px; background: var(--papel-claro); border: 1px solid var(--nanquim);
+  border-left: 4px solid var(--bronze); font-style: italic; line-height: 1.35;
+}
+.faixa > span, .faixa p > span { color: var(--bronze); font-style: normal; }
+.faixa-backup p { margin: 0; }
+.faixa-acoes { display: flex; gap: 18px; align-items: center; margin-top: 8px; font-style: normal; }
+.faixa-acoes a { color: var(--nanquim); font-weight: 700; }
+
+/* ---------- backup ---------- */
+.ajuste .fila-botoes { margin-top: 14px; flex-wrap: wrap; }
+.ajuste-status { margin: 10px 0 0; font-size: 0.95rem; }
+.ajuste-status.protegido { color: var(--oliva); font-weight: 700; }
+.resumo-backup { margin: 12px 0 0; padding: 10px 14px; border: 1px dashed var(--nanquim); background: var(--papel-claro); }
+.resumo-backup ul { margin: 6px 0 10px; padding-left: 18px; }
+.arquivo-oculto { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

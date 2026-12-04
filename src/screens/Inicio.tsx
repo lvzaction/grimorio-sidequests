@@ -10,6 +10,7 @@ import { CONFIG_PADRAO, obterClima, type Config } from '../lib/clima'
 import { hojeLocal, saudacao } from '../lib/data'
 import { DIAS_QUEST_ABERTA, estadoDoDia, sorteiosVencidos } from '../logic/dia'
 import { mensagemAfrouxados } from '../logic/filtros'
+import { lembreteDoDia, precisaBackup } from '../logic/lembretes'
 import { sortear, type Filtros } from '../logic/sorteio'
 import { href } from '../lib/rota'
 import type { Sorteio } from '../types'
@@ -29,6 +30,7 @@ export function Inicio() {
   const filtrosSalvos = useLiveQuery(async () => (await lerMeta<Filtros>('filtros')) ?? {}, [])
   const config = useLiveQuery(async () => ({ ...CONFIG_PADRAO, ...(await lerMeta<Config>('config')) }), [])
   const [clima, setClima] = useState<EstadoClima>({ tipo: 'desligado' })
+  const backup = useLiveQuery(async () => ({ ultimo: await lerMeta<string>('ultimoBackup'), adiado: await lerMeta<string>('backupAdiado') }), [])
 
   // Quest aceita há mais de 3 dias vira "pulada", sem punição.
   useEffect(() => {
@@ -53,7 +55,7 @@ export function Inicio() {
     }
   }, [climaLigado])
 
-  if (!quests || !sorteios || !registros || !filtrosSalvos || !config) return <p className="carregando">Abrindo o grimório…</p>
+  if (!quests || !sorteios || !registros || !filtrosSalvos || !config || !backup) return <p className="carregando">Abrindo o grimório…</p>
 
   const filtros = filtrosSalvos
   const chuva = clima.tipo === 'ok' && clima.clima.chuva
@@ -63,6 +65,8 @@ export function Inicio() {
   const quest = sorteio && quests.find((q) => q.id === sorteio.questId)
   const status = sorteio?.status
   const revelada = !!quest && !virando && status !== 'pulada'
+  const lembrete = lembreteDoDia(estado, new Date().getHours(), quest?.titulo)
+  const pedirBackup = precisaBackup({ ...backup, hoje, temRegistros: registros.length > 0 })
 
   async function acao(fn: () => Promise<void>) {
     if (ocupado) return
@@ -130,6 +134,24 @@ export function Inicio() {
       </header>
       <p className="saudacao">{saudacao()}, aprendiz</p>
       <p className="frase">{frase(estado.tipo, status)}</p>
+      {lembrete && (
+        <p className="faixa" role="status">
+          <span aria-hidden>◆</span> {lembrete}
+        </p>
+      )}
+      {pedirBackup && (
+        <div className="faixa faixa-backup" role="status">
+          <p>
+            <span aria-hidden>◆</span> Seu diário só mora neste aparelho. Que tal guardar uma cópia?
+          </p>
+          <div className="faixa-acoes">
+            <a href={href('config')}>Fazer backup</a>
+            <button className="botao-texto" onClick={() => gravarMeta('backupAdiado', hoje)}>
+              Agora não
+            </button>
+          </div>
+        </div>
+      )}
       <ClimaSelo estado={clima} />
       {(estado.tipo === 'nada' || (status === 'sorteada' && !sorteio?.trocou)) && (
         <FiltrosDia filtros={filtros} onChange={(f) => gravarMeta('filtros', f)} />
