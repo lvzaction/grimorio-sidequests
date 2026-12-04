@@ -122,6 +122,9 @@ function QuestLinha({ q, feita, mostrarTomo }: { q: Quest; feita: boolean; mostr
           </span>
         </summary>
         <p className="quest-desc">{q.descricao}</p>
+        <a className="quest-ficha" href={href('quest', q.id)}>
+          Abrir ficha →
+        </a>
         <div className="quest-estrelas">
           <Estrelinhas rotulo="Custo" valor={q.custo} />
           <Estrelinhas rotulo="Social" valor={q.social} />

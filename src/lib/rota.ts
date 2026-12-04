@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 
-export type Rota = { tela: 'inicio' | 'tomos' | 'diario' | 'selos'; param?: string }
+type Tela = 'inicio' | 'tomos' | 'diario' | 'selos' | 'quest' | 'concluir'
+export type Rota = { tela: Tela; param?: string }
+const TELAS: Tela[] = ['tomos', 'diario', 'selos', 'quest', 'concluir']
 
 function ler(): Rota {
   const [, tela, param] = window.location.hash.replace(/^#/, '').split('/')
-  if (tela === 'tomos' || tela === 'diario' || tela === 'selos') {
-    return { tela, param: param ? decodeURIComponent(param) : undefined }
+  if ((TELAS as string[]).includes(tela)) {
+    return { tela: tela as Tela, param: param ? decodeURIComponent(param) : undefined }
   }
   return { tela: 'inicio' }
 }
@@ -23,6 +25,18 @@ export function useRota(): Rota {
   return rota
 }
 
-export function href(tela: Rota['tela'], param?: string): string {
+export function href(tela: Tela, param?: string): string {
   return tela === 'inicio' ? '#/' : `#/${tela}${param ? '/' + encodeURIComponent(param) : ''}`
+}
+
+export function irPara(tela: Tela, param?: string, substituir = false): void {
+  const destino = href(tela, param)
+  if (substituir) window.location.replace(destino)
+  else window.location.hash = destino
+}
+
+/** Volta uma tela; se a pessoa abriu direto num link, vai pro Início. */
+export function voltar(): void {
+  if (window.history.length > 1) window.history.back()
+  else irPara('inicio')
 }

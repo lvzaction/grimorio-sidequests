@@ -6,6 +6,7 @@ import { db } from '../db'
 import { hojeLocal, saudacao } from '../lib/data'
 import { DIAS_QUEST_ABERTA, estadoDoDia, sorteiosVencidos } from '../logic/dia'
 import { sortear } from '../logic/sorteio'
+import { href } from '../lib/rota'
 import type { Sorteio } from '../types'
 
 const GIRO_MS = 900
@@ -93,6 +94,11 @@ export function Inicio() {
       <p className="frase">{frase(estado.tipo, status)}</p>
 
       <Carta quest={quest} subIndex={sorteio?.subIndex} revelada={revelada} />
+      {revelada && quest && (
+        <p className="ver-ficha">
+          <a href={href('quest', quest.id)}>Ler a ficha completa →</a>
+        </p>
+      )}
 
       <div className="acoes-dia" aria-live="polite">
         {estado.tipo === 'nada' && (
@@ -127,13 +133,23 @@ export function Inicio() {
             </p>
             <p className="carta-desc">{quest.descricao}</p>
             <div className="fila-botoes">
-              <button className="botao" disabled title="Chega na fase 3">
+              <a className="botao" href={href('concluir', quest.id)}>
                 Concluir
-              </button>
+              </a>
               <button className="botao-texto" onClick={() => mudar({ status: 'pulada' })} disabled={ocupado}>
                 Deixar pra outro dia
               </button>
             </div>
+          </>
+        )}
+
+        {status === 'concluida' && quest && (
+          <>
+            <p className="rotulo">✦ Selada no diário</p>
+            <p className="carta-desc">Amanhã o grimório vira outra página.</p>
+            <a className="botao botao-papel" href={href('diario')}>
+              Ver no diário
+            </a>
           </>
         )}
 

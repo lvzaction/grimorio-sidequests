@@ -1,7 +1,10 @@
 import { BarraInferior } from './components/BarraInferior'
 import { Defs, Textura } from './components/Textura'
 import { useRota } from './lib/rota'
+import { Concluir } from './screens/Concluir'
+import { Diario } from './screens/Diario'
 import { EmBreve } from './screens/EmBreve'
+import { Ficha } from './screens/Ficha'
 import { Inicio } from './screens/Inicio'
 import { Tomos } from './screens/Tomos'
 
@@ -13,7 +16,9 @@ export default function App() {
       <main className="app">
         {rota.tela === 'inicio' && <Inicio />}
         {rota.tela === 'tomos' && <Tomos categoria={rota.param} />}
-        {rota.tela === 'diario' && <EmBreve titulo="Diário" fase={3} />}
+        {rota.tela === 'quest' && <Ficha key={rota.param} id={rota.param} />}
+        {rota.tela === 'concluir' && <Concluir key={rota.param} id={rota.param} />}
+        {rota.tela === 'diario' && <Diario />}
         {rota.tela === 'selos' && <EmBreve titulo="Selos" fase={4} />}
       </main>
       <BarraInferior atual={rota.tela} />

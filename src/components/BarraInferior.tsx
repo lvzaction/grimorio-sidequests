@@ -1,7 +1,7 @@
 import { href, type Rota } from '../lib/rota'
 import { Estrela8, IconesNav } from './Icones'
 
-const itens: { tela: Rota['tela']; nome: string }[] = [
+const itens: { tela: keyof typeof IconesNav; nome: string }[] = [
   { tela: 'inicio', nome: 'Início' },
   { tela: 'tomos', nome: 'Tomos' },
   { tela: 'diario', nome: 'Diário' },
