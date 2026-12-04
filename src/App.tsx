@@ -2,6 +2,7 @@ import { BarraInferior } from './components/BarraInferior'
 import { Defs, Textura } from './components/Textura'
 import { useRota } from './lib/rota'
 import { Concluir } from './screens/Concluir'
+import { Config } from './screens/Config'
 import { Diario } from './screens/Diario'
 import { Ficha } from './screens/Ficha'
 import { Selos } from './screens/Selos'
@@ -21,6 +22,7 @@ export default function App() {
         {rota.tela === 'quest' && <Ficha key={rota.param} id={rota.param} />}
         {rota.tela === 'concluir' && <Concluir key={rota.param} id={rota.param} />}
         {rota.tela === 'nova' && <NovaQuest key={rota.param ?? 'nova'} id={rota.param} />}
+        {rota.tela === 'config' && <Config />}
         {rota.tela === 'diario' && <Diario />}
         {rota.tela === 'selos' && <Selos />}
       </main>

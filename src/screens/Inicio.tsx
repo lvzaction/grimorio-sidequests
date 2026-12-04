@@ -1,12 +1,16 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { Carta } from '../components/Carta'
+import { ClimaSelo, type EstadoClima } from '../components/ClimaSelo'
+import { FiltrosDia } from '../components/FiltrosDia'
 import { Estrela8 } from '../components/Icones'
 import { Sequencia } from '../components/Sequencia'
-import { db } from '../db'
+import { db, gravarMeta, lerMeta } from '../db'
+import { CONFIG_PADRAO, obterClima, type Config } from '../lib/clima'
 import { hojeLocal, saudacao } from '../lib/data'
 import { DIAS_QUEST_ABERTA, estadoDoDia, sorteiosVencidos } from '../logic/dia'
-import { sortear } from '../logic/sorteio'
+import { mensagemAfrouxados } from '../logic/filtros'
+import { sortear, type Filtros } from '../logic/sorteio'
 import { href } from '../lib/rota'
 import type { Sorteio } from '../types'
 
@@ -22,6 +26,9 @@ export function Inicio() {
   const [virando, setVirando] = useState(false)
   const [ocupado, setOcupado] = useState(false)
   const [aviso, setAviso] = useState<string | null>(null)
+  const filtrosSalvos = useLiveQuery(async () => (await lerMeta<Filtros>('filtros')) ?? {}, [])
+  const config = useLiveQuery(async () => ({ ...CONFIG_PADRAO, ...(await lerMeta<Config>('config')) }), [])
+  const [clima, setClima] = useState<EstadoClima>({ tipo: 'desligado' })
 
   // Quest aceita há mais de 3 dias vira "pulada", sem punição.
   useEffect(() => {
@@ -30,7 +37,26 @@ export function Inicio() {
     if (vencidos.length) db.sorteios.bulkPut(vencidos.map((s) => ({ ...s, status: 'pulada' as const })))
   }, [sorteios, hoje])
 
-  if (!quests || !sorteios || !registros) return <p className="carregando">Abrindo o grimório…</p>
+  const climaLigado = config?.climaLigado
+  useEffect(() => {
+    if (!climaLigado) return setClima({ tipo: 'desligado' })
+    let vivo = true
+    setClima({ tipo: 'buscando' })
+    obterClima()
+      .then((c) => vivo && setClima({ tipo: 'ok', clima: c }))
+      .catch((e: unknown) => {
+        const negado = e instanceof GeolocationPositionError && e.code === e.PERMISSION_DENIED
+        if (vivo) setClima({ tipo: 'erro', msg: negado ? 'Sem permissão de localização: o clima fica de fora.' : 'Não consegui ler o céu agora.' })
+      })
+    return () => {
+      vivo = false
+    }
+  }, [climaLigado])
+
+  if (!quests || !sorteios || !registros || !filtrosSalvos || !config) return <p className="carregando">Abrindo o grimório…</p>
+
+  const filtros = filtrosSalvos
+  const chuva = clima.tipo === 'ok' && clima.clima.chuva
 
   const estado = estadoDoDia(hoje, sorteios)
   const sorteio = estado.tipo === 'nada' ? undefined : estado.sorteio
@@ -51,9 +77,10 @@ export function Inicio() {
 
   const sortearAgora = () =>
     acao(async () => {
-      const r = sortear({ hoje, quests, sorteios, registros })
+      const r = sortear({ hoje, quests, sorteios, registros, filtros, chuva })
       if (!r) return setAviso('Nenhum feitiço pode sair hoje. Ligue mais quests nos Tomos.')
       await db.sorteios.put({ data: hoje, questId: r.quest.id, subIndex: r.subIndex, trocou: false, status: 'sorteada' })
+      setAviso(mensagemAfrouxados(r.afrouxados))
     })
 
   const trocar = () =>
@@ -61,8 +88,9 @@ export function Inicio() {
       if (!sorteio || sorteio.trocou) return
       setVirando(true)
       await esperar(GIRO_MS)
-      const r = sortear({ hoje, quests, sorteios, registros, excluir: [sorteio.questId] })
+      const r = sortear({ hoje, quests, sorteios, registros, filtros, chuva, excluir: [sorteio.questId] })
       if (r) {
+        setAviso(mensagemAfrouxados(r.afrouxados))
         await db.sorteios.put({
           ...sorteio,
           questId: r.quest.id,
@@ -90,9 +118,22 @@ export function Inicio() {
             <span lang="ja">魔法の手帖</span> · Diário de tinta
           </p>
         </div>
+        <a className="botao-config" href={href('config')} aria-label="Configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+            <circle cx="12" cy="12" r="8.5" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            {[0, 45, 90, 135].map((a) => (
+              <line key={a} x1="12" y1="3.5" x2="12" y2="20.5" transform={`rotate(${a} 12 12)`} />
+            ))}
+          </svg>
+        </a>
       </header>
       <p className="saudacao">{saudacao()}, aprendiz</p>
       <p className="frase">{frase(estado.tipo, status)}</p>
+      <ClimaSelo estado={clima} />
+      {(estado.tipo === 'nada' || (status === 'sorteada' && !sorteio?.trocou)) && (
+        <FiltrosDia filtros={filtros} onChange={(f) => gravarMeta('filtros', f)} />
+      )}
 
       <Carta quest={quest} subIndex={sorteio?.subIndex} revelada={revelada} />
       {revelada && quest && (

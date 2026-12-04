@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-type Tela = 'inicio' | 'tomos' | 'diario' | 'selos' | 'quest' | 'concluir' | 'nova'
+type Tela = 'inicio' | 'tomos' | 'diario' | 'selos' | 'quest' | 'concluir' | 'nova' | 'config'
 export type Rota = { tela: Tela; param?: string }
-const TELAS: Tela[] = ['tomos', 'diario', 'selos', 'quest', 'concluir', 'nova']
+const TELAS: Tela[] = ['tomos', 'diario', 'selos', 'quest', 'concluir', 'nova', 'config']
 
 function ler(): Rota {
   const [, tela, param] = window.location.hash.replace(/^#/, '').split('/')

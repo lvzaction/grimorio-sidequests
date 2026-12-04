@@ -53,3 +53,11 @@ export async function pedirPersistencia(): Promise<void> {
     /* sem suporte: segue normal */
   }
 }
+
+export async function lerMeta<T>(chave: string): Promise<T | undefined> {
+  return (await db.meta.get(chave))?.valor as T | undefined
+}
+
+export async function gravarMeta(chave: string, valor: unknown): Promise<void> {
+  await db.meta.put({ chave, valor })
+}

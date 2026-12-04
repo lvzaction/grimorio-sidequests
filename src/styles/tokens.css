@@ -470,3 +470,36 @@ button.voltar { background: none; border: none; cursor: pointer; font-family: in
 .ficha-minha { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 12px; border-top: 1px dotted var(--nanquim); font-size: 0.95rem; }
 .ficha-minha a { color: var(--bronze); font-weight: 700; }
 .ficha-minha span { font-style: italic; color: var(--nanquim-suave); text-align: right; }
+
+/* ---------- filtros do dia e clima ---------- */
+.filtros-dia { margin: 0 4px 22px; border: 1.5px solid var(--nanquim); background: rgb(243 228 187 / 0.4); }
+.filtros-dia summary { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; cursor: pointer; list-style: none; }
+.filtros-dia summary::-webkit-details-marker { display: none; }
+.filtros-dia[open] summary { border-bottom: 1px dotted var(--nanquim); }
+.filtros-resumo { font-style: italic; color: var(--nanquim-suave); font-size: 0.95rem; }
+.filtros-linha { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 6px; padding: 8px 12px 0; }
+.filtros-nome { font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 0.92rem; padding: 3px 10px; cursor: pointer; color: var(--nanquim);
+  border: 1px solid var(--nanquim); background: rgb(243 228 187 / 0.6);
+}
+.chip span { color: var(--bronze); font-size: 0.75rem; }
+.chip[aria-pressed='true'] { background: var(--oliva); color: var(--oliva-texto); }
+.chip[aria-pressed='true'] span { color: var(--oliva-texto); }
+.filtros-limpar { display: block; margin: 6px auto 4px; }
+.filtros-dia > .filtros-linha:last-of-type { padding-bottom: 12px; }
+.clima-selo { margin: 4px 0 18px; font-size: 0.98rem; font-style: italic; color: var(--nanquim-suave); }
+.clima-selo.chuva { color: #2f5d62; }
+.botao-config {
+  margin-left: auto; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--oliva); color: var(--oliva-texto); border: 1.5px solid var(--nanquim); box-shadow: 3px 3px 0 var(--nanquim);
+}
+.botao-config svg { width: 24px; height: 24px; }
+
+/* ---------- ajustes ---------- */
+.ajuste { margin: 22px 0 30px; padding-bottom: 6px; border-bottom: 1px solid var(--nanquim); }
+.ajuste-linha { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.ajuste h2 { font-size: 1.3rem; }
+.ajuste-linha p { margin: 4px 0 0; }
+.ajuste-nota { font-size: 0.92rem; font-style: italic; color: var(--nanquim-suave); margin: 12px 0 6px; }
